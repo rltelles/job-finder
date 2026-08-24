@@ -8,15 +8,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-paper">
-      <header className="border-b border-border bg-white/60 backdrop-blur-sm sticky top-0 z-10">
+      <header className="border-b border-border bg-paper/85 backdrop-blur-[10px] sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-ink rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-panel border-2 border-signal rounded-lg flex items-center justify-center">
               <span className="text-accent font-display font-black text-sm">JF</span>
             </div>
             <span className="font-display font-bold text-ink text-lg tracking-tight">JobFinder</span>
           </div>
-          <span className="text-xs font-mono text-muted bg-paper px-2 py-1 rounded-lg border border-border">
+          <span className="text-xs font-mono text-muted bg-panel px-2 py-1 rounded-lg border border-border">
             Gupy · GitHub BR · Himalayas
           </span>
         </div>
@@ -25,15 +25,13 @@ export default function App() {
       <main className="max-w-4xl mx-auto px-4 py-12">
         {!results && !loading && (
           <div className="text-center mb-10 animate-fade-up">
-            <div className="inline-block bg-accent/20 text-ink font-mono text-xs px-3 py-1 rounded-full mb-5 border border-accent/30">
+            <div className="inline-flex items-center gap-2 bg-signal/[0.08] text-signal font-mono text-[12.5px] tracking-[0.06em] uppercase px-3 py-1.5 rounded-full mb-5 border border-signal/25">
+              <span className="w-1.5 h-1.5 rounded-full bg-signal animate-status-pulse" />
               Vagas em português • sem chave de API
             </div>
-            <h1 className="font-display font-extrabold text-5xl md:text-6xl text-ink leading-none tracking-tight mb-4">
+            <h1 className="font-display font-bold text-5xl md:text-6xl text-ink leading-[1.08] tracking-tight mb-4">
               Encontre sua<br />
-              <span className="relative inline-block">
-                próxima vaga
-                <span className="absolute -bottom-1 left-0 w-full h-[6px] bg-accent rounded-full" />
-              </span>
+              <span className="text-accent">próxima vaga</span>
             </h1>
             <p className="text-muted text-lg font-body mt-4 max-w-lg mx-auto">
               Junta vagas da Gupy, GitHub Brasil, Himalayas, Remotive e Jobicy. LinkedIn, Indeed e Google abrem a busca oficial.
@@ -49,10 +47,10 @@ export default function App() {
 
         {error && !loading && (
           <div className="max-w-3xl mx-auto">
-            <div className="bg-red-50 border border-red-200 rounded-2xl p-6 text-center">
-              <p className="font-display font-semibold text-red-700 mb-1">Ocorreu um erro</p>
-              <p className="text-sm text-red-600 mb-4">{error}</p>
-              <button onClick={clear} className="text-sm font-body text-red-700 underline underline-offset-2">
+            <div className="bg-accent/[0.06] border border-accent/20 rounded-2xl p-6 text-center">
+              <p className="font-display font-semibold text-accent mb-1">Ocorreu um erro</p>
+              <p className="text-sm text-muted mb-4">{error}</p>
+              <button onClick={clear} className="text-sm font-body text-accent underline underline-offset-2">
                 Tentar novamente
               </button>
             </div>
@@ -65,7 +63,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-border mt-16 py-6">
-        <div className="max-w-4xl mx-auto px-4 text-center text-xs font-mono text-muted/60">
+        <div className="max-w-4xl mx-auto px-4 text-center text-xs font-mono text-muted-2">
           JobFinder • Fontes:{' '}
           <a href="https://portal.gupy.io" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-muted">Gupy</a>
           {' · '}

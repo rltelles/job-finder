@@ -4,7 +4,7 @@ export default function LoadingState() {
     <div className="flex flex-col items-center justify-center py-20 gap-6">
       <div className="flex items-center gap-2">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="w-3 h-3 bg-ink rounded-full animate-pulse-dot" style={{ animationDelay: `${i * 0.2}s` }} />
+          <div key={i} className="w-3 h-3 bg-signal rounded-full animate-pulse-dot" style={{ animationDelay: `${i * 0.2}s` }} />
         ))}
       </div>
       <div className="text-center">

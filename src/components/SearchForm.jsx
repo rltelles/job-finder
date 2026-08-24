@@ -6,7 +6,7 @@ const MODELOS = ['Qualquer', 'Presencial', 'Híbrido', 'Remoto']
 const NIVEIS = ['Qualquer', 'Júnior', 'Pleno', 'Sênior', 'Especialista']
 
 const selectClass =
-  'px-4 py-2.5 font-body text-sm bg-white border border-border rounded-xl focus:outline-none focus:border-ink transition-colors cursor-pointer w-full'
+  'px-4 py-2.5 font-body text-sm bg-panel border border-border rounded-xl focus:outline-none focus:border-signal-dim transition-colors cursor-pointer w-full'
 
 function FilterField({ label, children }) {
   return (
@@ -57,7 +57,7 @@ export default function SearchForm({ onSearch, loading }) {
           onChange={(e) => setCargo(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Cargo ou área — ex: Engenheiro de Software"
-          className="w-full pl-12 pr-4 py-4 text-lg font-body bg-white border-2 border-border rounded-2xl focus:outline-none focus:border-ink transition-colors placeholder:text-muted/60"
+          className="w-full pl-12 pr-4 py-4 text-lg font-body bg-panel border-2 border-border rounded-2xl focus:outline-none focus:border-signal-dim transition-colors placeholder:text-muted-2"
         />
       </div>
 
@@ -69,7 +69,7 @@ export default function SearchForm({ onSearch, loading }) {
             onChange={(e) => setCidade(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Brasil (opcional)"
-            className="px-4 py-2.5 font-body text-sm bg-white border border-border rounded-xl focus:outline-none focus:border-ink transition-colors placeholder:text-muted/50 w-full"
+            className="px-4 py-2.5 font-body text-sm bg-panel border border-border rounded-xl focus:outline-none focus:border-signal-dim transition-colors placeholder:text-muted-2 w-full"
           />
         </FilterField>
         <FilterField label="Contrato">
@@ -92,7 +92,7 @@ export default function SearchForm({ onSearch, loading }) {
       <button
         onClick={handleSubmit}
         disabled={loading || !cargo.trim()}
-        className="w-full py-4 bg-ink text-accent font-display font-bold text-lg rounded-2xl hover:bg-ink/90 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99] tracking-wide"
+        className="w-full py-4 bg-accent text-white font-display font-semibold text-lg rounded-lg hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-[0.99]"
       >
         {loading ? 'Buscando vagas...' : 'Buscar vagas →'}
       </button>

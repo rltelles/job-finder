@@ -1,9 +1,9 @@
 const NIVEL_COLORS = {
-  'Júnior': 'bg-blue-50 text-blue-700 border-blue-200',
-  'Pleno': 'bg-amber-50 text-amber-700 border-amber-200',
-  'Sênior': 'bg-green-50 text-green-700 border-green-200',
-  'Especialista': 'bg-purple-50 text-purple-700 border-purple-200',
-  'Não especificado': 'bg-gray-50 text-gray-500 border-gray-200',
+  'Júnior': 'bg-signal/[0.08] text-signal border-signal/25',
+  'Pleno': 'bg-accent/[0.08] text-accent border-accent/25',
+  'Sênior': 'bg-signal-dim/[0.08] text-signal-dim border-signal-dim/25',
+  'Especialista': 'bg-ink/[0.04] text-ink border-border',
+  'Não especificado': 'bg-raised text-muted-2 border-border',
 }
 
 export default function JobCard({ vaga, index }) {
@@ -11,7 +11,7 @@ export default function JobCard({ vaga, index }) {
 
   return (
     <div
-      className="animate-fade-up bg-white border border-border rounded-2xl p-5 hover:border-ink/30 hover:shadow-md transition-all"
+      className="animate-fade-up bg-panel border border-border rounded-2xl p-5 hover:border-signal-dim hover:shadow-md transition-all"
       style={{ animationDelay: `${index * 0.07}s`, opacity: 0, animationFillMode: 'forwards' }}
     >
       <div className="flex items-start justify-between gap-3 mb-3">
@@ -45,7 +45,7 @@ export default function JobCard({ vaga, index }) {
       {vaga.habilidades?.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mb-4">
           {vaga.habilidades.slice(0, 5).map((skill) => (
-            <span key={skill} className="text-xs font-mono bg-paper text-muted border border-border px-2 py-0.5 rounded-lg">{skill}</span>
+            <span key={skill} className="text-xs font-mono bg-raised text-muted border border-border px-2 py-0.5 rounded-full">{skill}</span>
           ))}
           {vaga.habilidades.length > 5 && <span className="text-xs text-muted/60">+{vaga.habilidades.length - 5}</span>}
         </div>
@@ -55,7 +55,7 @@ export default function JobCard({ vaga, index }) {
         href={vaga.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-sm font-display font-semibold text-ink border border-ink px-4 py-2 rounded-xl hover:bg-ink hover:text-accent transition-all"
+        className="inline-flex items-center gap-2 text-sm font-display font-semibold text-white bg-accent px-4 py-2 rounded-lg hover:bg-accent-hover transition-all"
       >
         Candidatar-se
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M7 7h10v10M7 17 17 7"/></svg>

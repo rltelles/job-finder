@@ -14,10 +14,10 @@ export default function PlatformLinks({ filters, disabled }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-disabled={disabled}
-            className={`px-3 py-2 text-sm font-display font-semibold rounded-xl border transition-all ${
+            className={`px-3 py-2 text-sm font-display font-semibold rounded-lg border transition-all ${
               disabled
                 ? 'opacity-40 pointer-events-none border-border text-muted'
-                : 'bg-white text-ink border-ink hover:bg-ink hover:text-accent'
+                : 'bg-panel text-ink border-border hover:border-signal-dim'
             }`}
           >
             {platform.name}
